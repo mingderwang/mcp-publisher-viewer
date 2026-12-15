@@ -1,0 +1,26 @@
+---
+import type { ServerEntry } from "../lib/registry";
+
+interface Props {
+  entry: ServerEntry;
+}
+
+const { entry } = Astro.props;
+const server = entry.server;
+const transports = [
+  ...(server.remotes ?? []).map((r) => r.type),
+  ...(server.packages ?? []).map((p) => p.registryType),
+].slice(0, 4);
+---
+
+<article class="card">
+  <h2>
+    <a href={`/servers/${server.name}`}>{server.title ?? server.name}</a>
+  </h2>
+  <div class="meta">
+    <span class="badge" title="Server name">{server.name}</span>
+    <span class="badge" title="Latest shown version">v{server.version}</span>
+    {transports.map((t) => <span class="badge">{t}</span>)}
+  </div>
+  {server.description && <p class="desc">{server.description}</p>}
+</article>

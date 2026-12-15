@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.vercel/
+.astro/
+.env
+.env*.local
+bun.lockb
+.npm-cache/
+.bun-tmp/

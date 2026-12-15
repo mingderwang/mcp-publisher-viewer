@@ -1,4 +1,6 @@
 ---
+import "../styles/global.css";
+
 interface Props {
   title: string;
 }
@@ -7,88 +9,21 @@ const { title } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dim">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Browse and search MCP servers from the official Model Context Protocol registry." />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>{title}</title>
-    <style>
-      :root {
-        --bg: #0f1115;
-        --surface: #171a21;
-        --border: #2a2f3a;
-        --text: #e8eaf0;
-        --muted: #9aa1b2;
-        --accent: #6ea8fe;
-      }
-      * { box-sizing: border-box; }
-      body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--text);
-        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-        line-height: 1.5;
-      }
-      main { max-width: 960px; margin: 0 auto; padding: 2rem 1rem 4rem; }
-      a { color: var(--accent); }
-      header.top { margin-bottom: 1.5rem; }
-      header.top h1 { margin: 0 0 0.25rem; font-size: 1.75rem; }
-      header.top p { margin: 0; color: var(--muted); }
-      form.search { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 1.25rem 0; }
-      form.search input[type="search"] {
-        flex: 1 1 240px;
-        padding: 0.6rem 0.75rem;
-        border-radius: 8px;
-        border: 1px solid var(--border);
-        background: var(--surface);
-        color: var(--text);
-        font-size: 1rem;
-      }
-      form.search select, form.search button {
-        padding: 0.6rem 0.75rem;
-        border-radius: 8px;
-        border: 1px solid var(--border);
-        background: var(--surface);
-        color: var(--text);
-        font-size: 1rem;
-      }
-      form.search button { background: var(--accent); border-color: var(--accent); color: #0b0d12; font-weight: 600; cursor: pointer; }
-      .grid { display: grid; gap: 0.75rem; }
-      .card {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        padding: 1rem 1.1rem;
-      }
-      .card h2 { margin: 0 0 0.25rem; font-size: 1.05rem; word-break: break-word; }
-      .card h2 a { color: var(--text); text-decoration: none; }
-      .card h2 a:hover { text-decoration: underline; }
-      .card p.desc { margin: 0.25rem 0 0.5rem; color: var(--muted); }
-      .meta { display: flex; gap: 0.5rem; flex-wrap: wrap; font-size: 0.8rem; color: var(--muted); }
-      .badge {
-        display: inline-block;
-        border: 1px solid var(--border);
-        border-radius: 999px;
-        padding: 0.1rem 0.6rem;
-        font-size: 0.78rem;
-      }
-      nav.pager { display: flex; gap: 0.5rem; align-items: center; margin-top: 1.5rem; flex-wrap: wrap; }
-      nav.pager a, nav.pager span.disabled {
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        padding: 0.45rem 0.9rem;
-        text-decoration: none;
-      }
-      nav.pager span.disabled { color: var(--muted); opacity: 0.5; }
-      .error { background: #3a1d22; border: 1px solid #7f2d3a; border-radius: 8px; padding: 0.75rem 1rem; }
-      .empty { color: var(--muted); }
-      .hint { color: var(--muted); font-size: 0.85rem; }
-    </style>
   </head>
-  <body>
-    <main>
+  <body class="min-h-screen bg-base-200">
+    <div class="navbar bg-base-100 shadow-sm">
+      <div class="mx-auto w-full max-w-5xl px-4">
+        <a href="/" class="btn btn-ghost text-xl">MCP Registry Viewer</a>
+      </div>
+    </div>
+    <main class="mx-auto w-full max-w-5xl px-4 py-8">
       <slot />
     </main>
   </body>

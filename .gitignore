@@ -1,6 +1,8 @@
 node_modules/
 dist/
 .vercel/
+.vercel-cache/
+.vercel-home/
 .astro/
 .env
 .env*.local

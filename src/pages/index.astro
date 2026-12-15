@@ -37,13 +37,10 @@ try {
     err && typeof err === "object" && "_tag" in err
       ? String((err as { detail?: unknown }).detail ?? (err as { _tag: string })._tag)
       : (err as Error)?.message ?? "Unknown error";
-  if (!data) {
-    // Distinguish invalid query params (user error) from fetch failures.
-    if (String((e as { _tag?: string })?._tag) === "RegistryQueryError") {
-      queryError = detail;
-    } else {
-      loadError = detail;
-    }
+  if (String((e as { _tag?: string })?._tag) === "RegistryQueryError") {
+    queryError = detail;
+  } else {
+    loadError = detail;
   }
 }
 
@@ -74,49 +71,57 @@ const firstHref = pageHref(baseParams);
 ---
 
 <Layout title="MCP Registry Viewer">
-  <header class="top">
-    <h1>MCP Registry Viewer</h1>
-    <p>Browse and search every MCP server in the official registry.</p>
-  </header>
+  <div class="mb-6">
+    <h1 class="text-3xl font-bold">Browse MCP servers</h1>
+    <p class="text-base-content/70">Search every server in the official Model Context Protocol registry.</p>
+  </div>
 
-  <form class="search" method="get" action="/">
+  <form class="flex flex-col gap-2 sm:join w-full mb-6" method="get" action="/">
     <input
       type="search"
       name="search"
       placeholder="Search servers (min 3 chars)…"
       value={search}
-      minlength={0}
       autocomplete="off"
+      class="input input-bordered w-full sm:join-item sm:flex-1"
     />
-    <select name="limit" title="Results per page">
+    <select name="limit" title="Results per page" class="select select-bordered w-full sm:w-auto sm:join-item">
       {[10, 30, 50, 100].map((n) => (
         <option value={n} selected={limit === n}>{n} / page</option>
       ))}
     </select>
-    <button type="submit">Search</button>
+    <button type="submit" class="btn btn-primary w-full sm:w-auto sm:join-item">Search</button>
   </form>
 
-  {queryError && <p class="error" role="alert">Invalid search: {queryError}</p>}
-  {loadError && <p class="error" role="alert">Could not load the registry: {loadError}</p>}
+  {queryError && <div role="alert" class="alert alert-warning mb-6"><span>Invalid search: {queryError}</span></div>}
+  {loadError && <div role="alert" class="alert alert-error mb-6"><span>Could not load the registry: {loadError}</span></div>}
 
   {!queryError && !loadError && data && (
     <>
-      <p class="hint">
+      <p class="text-sm text-base-content/70 mb-4">
         Showing {data.servers.length} server(s)
         {search ? <> matching “{search}”</> : ""}.
       </p>
       {data.servers.length === 0 ? (
-        <p class="empty">No servers found. Try a different search term.</p>
+        <div class="hero bg-base-100 rounded-box py-12">
+          <div class="hero-content text-center">
+            <p class="text-base-content/70">No servers found. Try a different search term.</p>
+          </div>
+        </div>
       ) : (
-        <div class="grid">
+        <div class="grid gap-3">
           {data.servers.map((entry) => <ServerCard entry={entry} />)}
         </div>
       )}
-      <nav class="pager" aria-label="Pagination">
-        {prevHref ? <a href={prevHref}>← Previous</a> : <span class="disabled">← Previous</span>}
-        {trail.length > 0 && <a href={firstHref}>First page</a>}
-        {nextHref ? <a href={nextHref}>Next →</a> : <span class="disabled">Next →</span>}
-      </nav>
+      <div class="join mt-6" aria-label="Pagination">
+        {prevHref
+          ? <a href={prevHref} class="btn join-item">← Previous</a>
+          : <button class="btn join-item btn-disabled" aria-disabled="true">← Previous</button>}
+        {trail.length > 0 && <a href={firstHref} class="btn join-item">First page</a>}
+        {nextHref
+          ? <a href={nextHref} class="btn join-item">Next →</a>
+          : <button class="btn join-item btn-disabled" aria-disabled="true">Next →</button>}
+      </div>
     </>
   )}
 </Layout>

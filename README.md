@@ -2,7 +2,7 @@
 
 Browse and search every MCP server in the official [Model Context Protocol registry](https://registry.modelcontextprotocol.io/docs).
 
-Built with **TypeScript + Bun + Astro**, data access orchestrated with **Effect**, input/API validation with **Zod**. Deployed on **Vercel** (server-rendered, so search and pagination always hit the live registry).
+Built with **TypeScript + Bun + Astro**, styled with **Tailwind CSS + DaisyUI**, data access orchestrated with **Effect**, input/API validation with **Zod**. Deployed on **Vercel** (server-rendered, so search and pagination always hit the live registry).
 
 ## How it works
 

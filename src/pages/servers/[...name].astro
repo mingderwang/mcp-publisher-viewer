@@ -19,57 +19,66 @@ if (!name) {
 }
 
 const versions = data?.servers ?? [];
-const latest = versions.find((v) => v.server.version)?.server ?? versions[0]?.server;
+const latest = versions[0]?.server;
 ---
 
 <Layout title={name ? `${name} — MCP Registry Viewer` : "Server — MCP Registry Viewer"}>
-  <p><a href="/">← Back to all servers</a></p>
+  <a href="/" class="btn btn-ghost btn-sm mb-4">← Back to all servers</a>
 
-  {loadError && <p class="error" role="alert">{loadError}</p>}
+  {loadError && <div role="alert" class="alert alert-error mb-6"><span>{loadError}</span></div>}
 
   {latest && (
     <>
-      <header class="top">
-        <h1>{latest.title ?? latest.name}</h1>
-        <p>{latest.name} · latest v{latest.version}</p>
-      </header>
+      <div class="mb-6">
+        <h1 class="text-3xl font-bold break-words">{latest.title ?? latest.name}</h1>
+        <div class="mt-2 flex flex-wrap gap-1.5">
+          <span class="badge badge-ghost">{latest.name}</span>
+          <span class="badge badge-primary">latest v{latest.version}</span>
+        </div>
+      </div>
 
-      {latest.description && <p>{latest.description}</p>}
+      {latest.description && <p class="mb-6 text-base-content/80">{latest.description}</p>}
 
-      <div class="grid">
-        <article class="card">
-          <h2>Install / connect</h2>
-          {(latest.packages && latest.packages.length > 0) && (
-            <>
-              <h3>Packages</h3>
-              <ul>
-                {latest.packages.map((p) => (
-                  <li><code>{p.registryType}:{p.identifier}{p.version ? `@${p.version}` : ""}</code></li>
-                ))}
-              </ul>
-            </>
-          )}
-          {(latest.remotes && latest.remotes.length > 0) && (
-            <>
-              <h3>Remotes</h3>
-              <ul>
-                {latest.remotes.map((r) => (
-                  <li><code>{r.type}</code> — {r.url}</li>
-                ))}
-              </ul>
-            </>
-          )}
-          {latest.websiteUrl && <p><a href={latest.websiteUrl} rel="noopener noreferrer">{latest.websiteUrl}</a></p>}
-        </article>
+      <div class="grid gap-3">
+        <div class="card bg-base-100 shadow-sm">
+          <div class="card-body">
+            <h2 class="card-title">Install / connect</h2>
+            {(latest.packages && latest.packages.length > 0) && (
+              <>
+                <h3 class="font-semibold mt-2">Packages</h3>
+                <ul class="list-disc pl-5 text-sm">
+                  {latest.packages.map((p) => (
+                    <li><code class="text-xs">{p.registryType}:{p.identifier}{p.version ? `@${p.version}` : ""}</code></li>
+                  ))}
+                </ul>
+              </>
+            )}
+            {(latest.remotes && latest.remotes.length > 0) && (
+              <>
+                <h3 class="font-semibold mt-2">Remotes</h3>
+                <ul class="list-disc pl-5 text-sm">
+                  {latest.remotes.map((r) => (
+                    <li><code class="text-xs">{r.type}</code> — <span class="break-all">{r.url}</span></li>
+                  ))}
+                </ul>
+              </>
+            )}
+            {latest.websiteUrl && (
+              <div class="card-actions mt-2">
+                <a href={latest.websiteUrl} rel="noopener noreferrer" class="btn btn-outline btn-sm">Website</a>
+              </div>
+            )}
+          </div>
+        </div>
 
-        <article class="card">
-          <h2>Versions ({versions.length})</h2>
-          <ul>
-            {versions.map((v) => (
-              <li>v{v.server.version}</li>
-            ))}
-          </ul>
-        </article>
+        <div class="card bg-base-100 shadow-sm">
+          <div class="card-body">
+            <h2 class="card-title">Versions ({versions.length})</h2>
+            <div class="flex flex-wrap gap-1.5">
+              {versions.map((v) => <span class="badge badge-outline">v{v.server.version}</span>)}
+            </div>
+          </div>
+        </div>
       </div>
     </>
   )}

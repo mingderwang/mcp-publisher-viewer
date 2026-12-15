@@ -11,8 +11,11 @@
     "typecheck": "astro check"
   },
   "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
     "astro": "^5.13.0",
+    "daisyui": "^5.8.3",
     "effect": "^3.16.0",
+    "tailwindcss": "^4.3.5",
     "zod": "^3.23.8"
   },
   "devDependencies": {

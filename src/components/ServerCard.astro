@@ -13,14 +13,16 @@ const transports = [
 ].slice(0, 4);
 ---
 
-<article class="card">
-  <h2>
-    <a href={`/servers/${server.name}`}>{server.title ?? server.name}</a>
-  </h2>
-  <div class="meta">
-    <span class="badge" title="Server name">{server.name}</span>
-    <span class="badge" title="Latest shown version">v{server.version}</span>
-    {transports.map((t) => <span class="badge">{t}</span>)}
+<article class="card bg-base-100 shadow-sm transition hover:shadow-md">
+  <div class="card-body gap-2 p-5">
+    <h2 class="card-title text-lg break-words">
+      <a href={`/servers/${server.name}`} class="link link-hover">{server.title ?? server.name}</a>
+    </h2>
+    <div class="flex flex-wrap gap-1.5">
+      <span class="badge badge-ghost" title="Server name">{server.name}</span>
+      <span class="badge badge-primary badge-outline" title="Latest shown version">v{server.version}</span>
+      {transports.map((t) => <span class="badge badge-outline">{t}</span>)}
+    </div>
+    {server.description && <p class="text-sm text-base-content/70">{server.description}</p>}
   </div>
-  {server.description && <p class="desc">{server.description}</p>}
 </article>

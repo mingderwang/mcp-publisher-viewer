@@ -83,14 +83,14 @@ const firstHref = pageHref(baseParams);
       placeholder="Search servers (min 3 chars)…"
       value={search}
       autocomplete="off"
-      class="input input-bordered w-full sm:join-item sm:flex-1"
+      class="input input-bordered input-lg w-full sm:join-item sm:flex-1"
     />
-    <select name="limit" title="Results per page" class="select select-bordered w-full sm:w-auto sm:join-item">
+    <select name="limit" title="Results per page" class="select select-bordered select-lg w-full sm:w-auto sm:join-item">
       {[10, 30, 50, 100].map((n) => (
         <option value={n} selected={limit === n}>{n} / page</option>
       ))}
     </select>
-    <button type="submit" class="btn btn-primary w-full sm:w-auto sm:join-item">Search</button>
+    <button type="submit" class="btn btn-primary btn-lg w-full sm:w-auto sm:join-item">Search</button>
   </form>
 
   {queryError && <div role="alert" class="alert alert-warning mb-6"><span>Invalid search: {queryError}</span></div>}
